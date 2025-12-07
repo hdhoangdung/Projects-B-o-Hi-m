@@ -1,0 +1,140 @@
+<?php
+// tiep-nhan.php
+// Tiếp nhận yêu cầu bồi thường (Form + xử lý)
+// Đặt file này ở C:\xampp\htdocs\PROJECTS\phan-he-2\tiep-nhan.php
+
+// ----- CẤU HÌNH ----- //
+$dbHost = '127.0.0.1';
+$dbUser = 'root';
+$dbPass = ''; // đổi theo cấu hình XAMPP của bạn
+$dbName = 'qlbh_xe';
+$uploadBaseDir = __DIR__ . '/uploads/yeucau'; // folder lưu file
+$webUploadBase = '/Projects/phan-he-2/uploads/yeucau'; // đường dẫn public (tùy server config)
+
+// Tạo thư mục upload nếu chưa có
+if (!is_dir($uploadBaseDir)) {
+    mkdir($uploadBaseDir, 0777, true);
+}
+
+// ----- HỖ TRỢ HÀM ----- //
+function connect_db() {
+    global $dbHost, $dbUser, $dbPass, $dbName;
+    $mysqli = new mysqli($dbHost, $dbUser, $dbPass, $dbName);
+    if ($mysqli->connect_errno) {
+        throw new Exception('Database connection error: ' . $mysqli->connect_error);
+    }
+    // set charset
+    $mysqli->set_charset('utf8mb4');
+    return $mysqli;
+}
+
+// sinh MaYC: YC + YYYYMMDD + 4-digit; loop nếu trùng
+function generateMaYC($mysqli) {
+    $dateStr = date('Ymd');
+    for ($i = 0; $i < 10; $i++) {
+        $seq = str_pad(rand(1, 9999), 4, '0', STR_PAD_LEFT);
+        $ma = 'YC' . $dateStr . $seq;
+        // kiểm tra tồn tại
+        $stmt = $mysqli->prepare("SELECT 1 FROM yeucauboithuong WHERE MaYC = ? LIMIT 1");
+        $stmt->bind_param('s', $ma);
+        $stmt->execute();
+        $stmt->store_result();
+        $exists = $stmt->num_rows > 0;
+        $stmt->close();
+        if (!$exists) return $ma;
+    }
+    // fallback: nếu không tìm được (rất hiếm) dùng uniqid
+    return 'YC' . $dateStr . uniqid();
+}
+
+// sinh MaHinhAnh
+function generateMaHinhAnh() {
+    return 'HA' . time() . rand(100,999);
+}
+
+// Xóa các file đã upload (nếu rollback)
+function cleanupFiles($filesPaths) {
+    foreach ($filesPaths as $p) {
+        if (file_exists($p)) {
+            @unlink($p);
+        }
+    }
+}
+
+// ----- XỬ LÝ FORM KHI POST ----- //
+$errors = [];
+$success = null;
+$resultData = null;
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    // nhận dữ liệu
+    $MaHD = isset($_POST['MaHD']) ? trim($_POST['MaHD']) : '';
+    $NgaySuCo = isset($_POST['NgaySuCo']) ? trim($_POST['NgaySuCo']) : '';
+    $DiaDiemSuCo = isset($_POST['DiaDiemSuCo']) ? trim($_POST['DiaDiemSuCo']) : '';
+    $MoTaSuCo = isset($_POST['MoTaSuCo']) ? trim($_POST['MoTaSuCo']) : '';
+    $SoTienDeXuat = isset($_POST['SoTienDeXuat']) ? trim($_POST['SoTienDeXuat']) : '';
+    $MaNV = isset($_POST['MaNV']) ? trim($_POST['MaNV']) : null;
+
+    // validate cơ bản
+    if ($MaHD === '') $errors[] = 'Vui lòng nhập MaHD (Mã hợp đồng).';
+    if ($NgaySuCo === '' || !DateTime::createFromFormat('Y-m-d', $NgaySuCo)) $errors[] = 'Ngày xảy ra sự cố không hợp lệ (định dạng YYYY-MM-DD).';
+    if ($DiaDiemSuCo === '') $errors[] = 'Vui lòng nhập địa điểm sự cố.';
+    if ($MoTaSuCo === '') $errors[] = 'Vui lòng mô tả sự cố.';
+    if ($SoTienDeXuat === '' || !is_numeric($SoTienDeXuat) || floatval($SoTienDeXuat) < 0) $errors[] = 'Số tiền đề xuất không hợp lệ.';
+
+    // xử lý tiếp khi không có lỗi form
+    if (empty($errors)) {
+        $mysqli = null;
+        $uploadedFilePaths = []; // lưu để cleanup nếu rollback
+        try {
+            $mysqli = connect_db();
+            // bật autocommit false (transaction)
+            $mysqli->autocommit(false);
+
+            // 1) kiểm tra hợp đồng có tồn tại không
+$stmt = $mysqli->prepare("SELECT MaHD FROM hopdong WHERE MaHD = ? LIMIT 1");
+$stmt->bind_param('s', $MaHD);
+$stmt->execute();
+$res = $stmt->get_result();
+$hopdong = $res->fetch_assoc();
+$stmt->close();
+
+// Nếu MaHD đã tồn tại → không cho dùng
+if ($hopdong) {
+    throw new Exception('Mã hợp đồng đã được sử dụng. Vui lòng nhập mã mới.');
+}
+
+// Nếu MaHD chưa tồn tại → tự tạo hợp đồng mới
+$sqlNew = "INSERT INTO hopdong (MaHD, NgayLap, NgayHetHan, PhiBaoHiem, TrangThai)
+           VALUES (?, CURDATE(), DATE_ADD(CURDATE(), INTERVAL 1 YEAR), 0, 'Chưa thanh toán')";
+$stmtNew = $mysqli->prepare($sqlNew);
+$stmtNew->bind_param("s", $MaHD);
+if (!$stmtNew->execute()) {
+    throw new Exception('Không thể tạo hợp đồng mới: ' . $mysqli->error);
+}
+$stmtNew->close();
+
+// Gán ngày hết hạn để dùng ở bước sau
+$hopdong = [
+    'MaHD' => $MaHD,
+    'NgayHetHan' => date('Y-m-d', strtotime("+1 year"))
+];
+
+            
+            // so sánh ngày
+            $ngaySuCoDT = new DateTime($NgaySuCo);
+            // HopDong.NgayHetHan có kiểu DATE trong DB; fetch_assoc trả về string
+            $ngayHetHanDT = new DateTime($hopdong['NgayHetHan']);
+            if ($ngaySuCoDT > $ngayHetHanDT) {
+                throw new Exception('Hợp đồng đã hết hiệu lực vào thời điểm xảy ra sự cố.');
+            }
+
+            // 2) sinh MaYC (kiểm tra tồn tại để tránh trùng)
+            $MaYC = generateMaYC($mysqli);
+
+            // 3) Insert vào yeucauboithuong
+            $ngayYeuCau = date('Y-m-d');
+            $trangThai = 'Chờ thẩm định';
+            $insertSql = "INSERT INTO yeucauboithuong
+                (MaYC, MaHD, NgayYeuCau, NgaySuCo, DiaDiemSuCo, MoTaSuCo, SoTienDeXuat, TrangThai, NgayTao)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, NOW())";

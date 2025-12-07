@@ -1,0 +1,24 @@
+﻿Smoke test run: 2025-12-07 16:08:19Z
+--- Executing: C:\xampp\htdocs\Projects\MergedProjectWorking\common\cau-hinh.php ---
+php.exe : PHP Fatal error:  Uncaught Error: Class "UngDung\DichVu\PhienDichVu" not found in 
+C:\xampp\htdocs\Projects\MergedProjectWorking\common\cau-hinh.php:53
+At line:1 char:699
++ ... -Append -Encoding utf8; if (Test-Path $f) { & $php -f $f 2>&1 | Out-F ...
++                                                 ~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (PHP Fatal error...cau-hinh.php:53:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\Projects\MergedProjectWorking\common\cau-hinh.php on line 53
+
+Fatal error: Uncaught Error: Class "UngDung\DichVu\PhienDichVu" not found in C:\xampp\htdocs\Projects\MergedProjectWorking\common\cau-hinh.php:53
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\Projects\MergedProjectWorking\common\cau-hinh.php on line 53
+--- Executing: C:\xampp\htdocs\Projects\MergedProjectWorking\module1\index.php ---
+File not found: C:\xampp\htdocs\Projects\MergedProjectWorking\module1\index.php
+--- Executing: C:\xampp\htdocs\Projects\MergedProjectWorking\module2\index.php ---
+--- Executing: C:\xampp\htdocs\Projects\MergedProjectWorking\module3\index.php ---
+--- Executing: C:\xampp\htdocs\Projects\MergedProjectWorking\module4\index.php ---
+File not found: C:\xampp\htdocs\Projects\MergedProjectWorking\module4\index.php

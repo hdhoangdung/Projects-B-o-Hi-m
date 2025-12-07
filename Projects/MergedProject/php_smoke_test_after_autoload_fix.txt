@@ -1,0 +1,27 @@
+﻿Smoke test run: 2025-12-07 16:09:22Z
+--- Executing: C:\xampp\htdocs\Projects\MergedProjectWorking\common\cau-hinh.php ---
+php.exe : PHP Warning:  ini_set(): Session ini settings cannot be changed after headers have already been sent in 
+C:\xampp\htdocs\Projects\MergedProjectWorking\common\phiendichvu.php on line 41
+At line:1 char:697
++ ... -Append -Encoding utf8; if (Test-Path $f) { & $php -f $f 2>&1 | Out-F ...
++                                                 ~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (PHP Warning:  i....php on line 41:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+PHP Warning:  ini_set(): Session ini settings cannot be changed after headers have already been sent in 
+C:\xampp\htdocs\Projects\MergedProjectWorking\common\phiendichvu.php on line 42
+
+
+Warning: ini_set(): Session ini settings cannot be changed after headers have already been sent in C:\xampp\htdocs\Projects\MergedProjectWorking\common\phiendichvu.php on line 41
+
+Warning: ini_set(): Session ini settings cannot be changed after headers have already been sent in C:\xampp\htdocs\Projects\MergedProjectWorking\common\phiendichvu.php on line 42
+PHP Warning:  session_start(): Session cannot be started after headers have already been sent in 
+C:\xampp\htdocs\Projects\MergedProjectWorking\common\phiendichvu.php on line 43
+
+Warning: session_start(): Session cannot be started after headers have already been sent in C:\xampp\htdocs\Projects\MergedProjectWorking\common\phiendichvu.php on line 43
+--- Executing: C:\xampp\htdocs\Projects\MergedProjectWorking\module1\index.php ---
+File not found: C:\xampp\htdocs\Projects\MergedProjectWorking\module1\index.php
+--- Executing: C:\xampp\htdocs\Projects\MergedProjectWorking\module2\index.php ---
+--- Executing: C:\xampp\htdocs\Projects\MergedProjectWorking\module3\index.php ---
+--- Executing: C:\xampp\htdocs\Projects\MergedProject\module4\index.php ---
+File not found: C:\xampp\htdocs\Projects\MergedProject\module4\index.php

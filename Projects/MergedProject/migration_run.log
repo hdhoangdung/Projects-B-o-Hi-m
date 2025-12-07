@@ -1,0 +1,103 @@
+﻿Migration run (retry): 2025-12-07 16:13:42Z
+Importing module1 database.sql into insurance_management...
+Importing qlbh_xe.sql into qlbh_xe...
+mysql.exe : ERROR 1050 (42S01) at line 30: Table 'goibaohiem' already exists
+At line:1 char:87
++ ... ctWorking\common\qlbh_xe.sql" | & $mysql -u root qlbh_xe 2>&1 | Out-F ...
++                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ERROR 1050 (42S... already exists:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Importing insurance_db.sql into insurance_db...
+Importing database_final.sql...
+Running migration_templates.sql (populating unified_insurance)...
+mysql.exe : ERROR 1267 (HY000) at line 51: Illegal mix of collations (utf8mb4_unicode_ci,IMPLICIT) and 
+(utf8mb4_general_ci,IMPLICIT) for operation '='
+At line:1 char:96
++ ... t\migrations\migration_templates.sql" | & $mysql -u root 2>&1 | Out-F ...
++                                             ~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ERROR 1267 (HY0...r operation '=':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Unified DB tables:
+Tables_in_unified_insurance
+accounts
+change_logs
+claim_images
+claim_requests
+contracts
+customers
+employees
+packages
+payments
+transactions
+vehicles
+Migration run (retry) finished: 2025-12-07 16:13:43Z
+Re-running migration_templates with collation override: 2025-12-07 16:14:37Z
+mysql.exe : ERROR 1267 (HY000) at line 51: Illegal mix of collations (utf8mb4_unicode_ci,IMPLICIT) and 
+(utf8mb4_general_ci,IMPLICIT) for operation '='
+At line:1 char:248
++ ... ; $payload = $prefix + $sql; $payload | & $mysql -u root 2>&1 | Out-F ...
++                                             ~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ERROR 1267 (HY0...r operation '=':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+PAGER set to stdout
+PAGER set to stdout
+PAGER set to stdout
+Altering unified_insurance DB & tables collation to utf8mb4_general_ci: 2025-12-07 16:15:17Z
+Altering table: accounts
+Altering table: change_logs
+Altering table: claim_images
+Altering table: claim_requests
+Altering table: contracts
+Altering table: customers
+Altering table: employees
+Altering table: packages
+Altering table: payments
+Altering table: transactions
+Altering table: vehicles
+Altering done: 2025-12-07 16:15:18Z
+Re-running migration_templates after collation convert: 2025-12-07 16:15:33Z
+mysql.exe : ERROR 1267 (HY000) at line 23: Illegal mix of collations (utf8mb4_general_ci,IMPLICIT) and 
+(utf8mb4_unicode_ci,IMPLICIT) for operation '='
+At line:1 char:339
++ ... t\migrations\migration_templates.sql" | & $mysql -u root 2>&1 | Out-F ...
++                                             ~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ERROR 1267 (HY0...r operation '=':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Tables_in_unified_insurance
+accounts
+change_logs
+claim_images
+claim_requests
+contracts
+customers
+employees
+packages
+payments
+transactions
+vehicles
+Re-run finished: 2025-12-07 16:15:33Z
+Re-running adjusted migration_templates.sql: 2025-12-07 16:16:30Z
+mysql.exe : ERROR 1146 (42S02) at line 70: Table 'qlbh_xe.ghinhanhsuco' doesn't exist
+At line:1 char:328
++ ... t\migrations\migration_templates.sql" | & $mysql -u root 2>&1 | Out-F ...
++                                             ~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ERROR 1146 (42S...' doesn't exist:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Tables_in_unified_insurance
+accounts
+change_logs
+claim_images
+claim_requests
+contracts
+customers
+employees
+packages
+payments
+transactions
+vehicles
+Adjusted migration re-run finished: 2025-12-07 16:16:30Z

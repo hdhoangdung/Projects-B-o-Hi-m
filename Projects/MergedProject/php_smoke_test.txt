@@ -1,0 +1,29 @@
+﻿Smoke test run: 2025-12-07 16:02:28Z
+--- Executing: C:\xampp\htdocs\Projects\MergedProjectWorking\common\cau-hinh.php ---
+
+Warning: require_once(C:\xampp\htdocs\Projects\MergedProjectWorking\common/ung-dung/HoTro/TuDongTai.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\Projects\MergedProjectWorking\common\cau-hinh.php on line 48
+php.exe : PHP Warning:  require_once(C:\xampp\htdocs\Projects\MergedProjectWorking\common/ung-dung/HoTro/TuDongTai.php): Failed 
+to open stream: No such file or directory in C:\xampp\htdocs\Projects\MergedProjectWorking\common\cau-hinh.php on line 48
+At line:1 char:685
++ ... -Append -Encoding utf8; if (Test-Path $f) { & $php -f $f 2>&1 | Out-F ...
++                                                 ~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (PHP Warning:  r....php on line 48:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+PHP Fatal error:  Uncaught Error: Failed opening required 
+'C:\xampp\htdocs\Projects\MergedProjectWorking\common/ung-dung/HoTro/TuDongTai.php' (include_path='C:\xampp\php\PEAR') in 
+C:\xampp\htdocs\Projects\MergedProjectWorking\common\cau-hinh.php:48
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\Projects\MergedProjectWorking\common\cau-hinh.php on line 48
+
+Fatal error: Uncaught Error: Failed opening required 'C:\xampp\htdocs\Projects\MergedProjectWorking\common/ung-dung/HoTro/TuDongTai.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\Projects\MergedProjectWorking\common\cau-hinh.php:48
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\Projects\MergedProjectWorking\common\cau-hinh.php on line 48
+--- Executing: C:\xampp\htdocs\Projects\MergedProjectWorking\module1\index.php ---
+File not found: C:\xampp\htdocs\Projects\MergedProjectWorking\module1\index.php
+--- Executing: C:\xampp\htdocs\Projects\MergedProjectWorking\module2\index.php ---
+--- Executing: C:\xampp\htdocs\Projects\MergedProjectWorking\module3\index.php ---
+--- Executing: C:\xampp\htdocs\Projects\MergedProjectWorking\module4\index.php ---
+File not found: C:\xampp\htdocs\Projects\MergedProjectWorking\module4\index.php

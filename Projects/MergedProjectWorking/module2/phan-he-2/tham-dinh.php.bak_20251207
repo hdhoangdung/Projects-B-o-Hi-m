@@ -1,0 +1,26 @@
+<?php
+// ======================================================================
+//  CHỨC NĂNG: THẨM ĐỊNH YÊU CẦU BỒI THƯỜNG
+// ======================================================================
+
+// ================== CẤU HÌNH ================== //
+$dbHost = '127.0.0.1';
+$dbUser = 'root';
+$dbPass = '';
+$dbName = 'qlbh_xe';
+
+// ================== HÀM KẾT NỐI DB ================== //
+function connect_db() {
+    global $dbHost, $dbUser, $dbPass, $dbName;
+
+    $mysqli = new mysqli($dbHost, $dbUser, $dbPass, $dbName);
+    if ($mysqli->connect_errno) {
+        throw new Exception("Không thể kết nối database: " . $mysqli->connect_error);
+    }
+    $mysqli->set_charset("utf8mb4");
+    return $mysqli;
+}
+
+// (rest of file omitted for brevity in backup)
+
+?>
